@@ -1,0 +1,95 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Search & GEO Citation Readiness Auditor",
+    "version": "1.0.0",
+    "description": "Audit any public URL for AI Search & Generative Engine Optimization (GEO) citation readiness across ChatGPT, Claude, Perplexity, and Google AI Overviews: evaluates robots.txt AI crawlers, llms.txt, JSON-LD Schema.org, semantic HTML, meta/canonical tags, and sitemap coverage.",
+    "contact": {
+      "name": "ATA Flow Studio",
+      "url": "https://ataflow-studio.pages.dev"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://ataflow-x402.pages.dev",
+      "description": "Cloudflare Edge x402 Base USDC & RapidAPI Gateway"
+    }
+  ],
+  "paths": {
+    "/v1/ai-search-geo-audit": {
+      "post": {
+        "operationId": "auditGeoCitationReadiness",
+        "summary": "Audit URL for AI Search & GEO Citation Readiness",
+        "description": "Fetches and scores a public URL's technical & semantic AI citation signals (robots.txt AI crawlers, llms.txt, JSON-LD structured data, OpenGraph/canonical, heading hierarchy, sitemap.xml). Returns geoScore (0-100), grade (A-F), signal breakdown, and prioritized remediation recommendations.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeoAuditRequest"
+              },
+              "example": {
+                "url": "https://ataflow-studio.pages.dev",
+                "deep": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful AI Search & GEO Citation Readiness Audit report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeoAuditResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or non-public URL input"
+          },
+          "402": {
+            "description": "Payment Required (x402 Base USDC $0.02 or valid RapidAPI subscription)"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "GeoAuditRequest": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Public HTTPS/HTTP URL to audit for AI crawler & GEO citation readiness",
+            "example": "https://ataflow-studio.pages.dev"
+          },
+          "deep": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether to run extended checks for robots.txt, llms.txt, and sitemap.xml"
+          }
+        }
+      },
+      "GeoAuditResponse": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "url": { "type": "string" },
+          "geoScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "grade": { "type": "string" },
+          "summary": { "type": "string" },
+          "signals": { "type": "object", "additionalProperties": true },
+          "recommendations": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

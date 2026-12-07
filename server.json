@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.battuanvip-cmd/ai-search-geo-citation-auditor",
+  "title": "AI Search & GEO Citation Readiness Auditor",
+  "description": "Audit any public URL for ChatGPT, Claude, Perplexity, and Google AI Overviews citation readiness (robots.txt, llms.txt, JSON-LD, semantic structure, and sitemap coverage).",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://anhtuananh--ai-search-geo-citation-auditor-mcp.apify.actor/mcp"
+    }
+  ],
+  "websiteUrl": "https://ataflow-studio.pages.dev/links",
+  "repository": {
+    "url": "https://github.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp",
+    "source": "github"
+  }
+}

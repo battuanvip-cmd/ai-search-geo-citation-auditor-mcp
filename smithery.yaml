@@ -1,0 +1,14 @@
+name: ai-search-geo-citation-auditor
+displayName: AI Search & GEO Citation Readiness Auditor
+description: Audit any public URL for AI crawler & GEO citation readiness (robots.txt, llms.txt, JSON-LD Schema.org, semantic HTML, sitemap).
+homepage: https://ataflow-studio.pages.dev/links
+repository: https://github.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp
+rapidApiUrl: https://rapidapi.com/Tu%E1%BA%A5n%C4%90%E1%BB%97Anh/api/ai-search-and-geo-citation-readiness-auditor
+transport:
+  type: streamable-http
+  url: https://anhtuananh--ai-search-geo-citation-auditor-mcp.apify.actor/mcp
+x402Gateway: https://ataflow-x402.pages.dev/v1/ai-search-geo-audit
+pricing:
+  model: pay_per_event
+  priceUsd: 0.02
+  network: eip155:8453

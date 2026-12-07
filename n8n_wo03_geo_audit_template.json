@@ -1,0 +1,142 @@
+{
+  "name": "ATA Flow WO-03 - AI Search & GEO Citation Auditor",
+  "n8nWorkflowId": "22wGiuo8Lk80ZCma",
+  "n8nUrl": "https://anhtuananh.app.n8n.cloud/workflow/22wGiuo8Lk80ZCma",
+  "nodes": [
+    {
+      "id": "85e81625-22ee-4e68-902e-be407ca74006",
+      "name": "Manual Audit Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "f047cb19-e573-4565-9a62-fe5d0875ba62",
+      "name": "Set Target URL",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [224, 0],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "target-url",
+              "name": "url",
+              "value": "https://ataflow-studio.pages.dev",
+              "type": "string"
+            },
+            {
+              "id": "deep-audit",
+              "name": "deepAudit",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "6ec75710-b6a2-456c-b166-2e30a71b31a0",
+      "name": "Run GEO Citation Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [448, 0],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "parameters": {
+        "method": "POST",
+        "url": "https://ataflow-x402.pages.dev/v1/ai-search-geo-audit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpTemplatedCustomAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $json.url, deep: $json.deepAudit }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "76a069f6-f033-4d94-ab51-a71581a5aada",
+      "name": "Format GEO Report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [672, 0],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "audited-url",
+              "name": "auditedUrl",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "geo-score",
+              "name": "geoScore",
+              "value": "={{ $json.geoScore }}",
+              "type": "number"
+            },
+            {
+              "id": "grade",
+              "name": "grade",
+              "value": "={{ $json.grade }}",
+              "type": "string"
+            },
+            {
+              "id": "summary",
+              "name": "summary",
+              "value": "={{ $json.summary }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Audit Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Target URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Target URL": {
+      "main": [
+        [
+          {
+            "node": "Run GEO Citation Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run GEO Citation Audit": {
+      "main": [
+        [
+          {
+            "node": "Format GEO Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "setupInstructions": "Create a Header/Templated Custom Auth credential in n8n setting X-RapidAPI-Key or use an x402 Base USDC payment header when calling https://ataflow-x402.pages.dev/v1/ai-search-geo-audit. Contains zero hardcoded secrets."
+}
