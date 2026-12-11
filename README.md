@@ -1,5 +1,18 @@
 # AI Search & GEO Citation Readiness Auditor (MCP + x402 + RapidAPI + n8n)
 
+<!-- MEDIA_KIT_HERO_START -->
+![AI Search & GEO Citation Auditor — 1600x1200 Banner](https://raw.githubusercontent.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/main/assets/banner_a_1600x1200.webp)
+
+**Official Platform:** [https://ataflow-studio.pages.dev/en/](https://ataflow-studio.pages.dev/en/) | **60s Full HD Demo Video:** [Watch / Download MP4 (1080p)](https://github.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/releases/download/v1.0.0-media/ai-search-geo-citation-auditor_demo_60s.mp4)
+
+### 60-Second Live Proof Demo (`JSON <50ms` · `MCP /mcp` · `x402 402->200` · `n8n`)
+
+[![Watch 60s Full HD Product Demo](https://raw.githubusercontent.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/main/assets/demo_60s_poster.webp)](https://github.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/releases/download/v1.0.0-media/ai-search-geo-citation-auditor_demo_60s.mp4)
+
+![6-Second Motion Preview](https://raw.githubusercontent.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/main/assets/demo_preview_6s.gif)
+<!-- MEDIA_KIT_HERO_END -->
+
+
 Audit any public URL for **AI Search & Generative Engine Optimization (GEO)** citation readiness across **ChatGPT, Claude, Perplexity, and Google AI Overviews**.
 
 > **Note:** This repository contains public documentation, OpenAPI 3.1 specifications, MCP Registry manifests, and a secret-free n8n workflow template pointing to hosted endpoints.
@@ -14,7 +27,7 @@ Audit any public URL for **AI Search & Generative Engine Optimization (GEO)** ci
 | **Remote Streamable HTTP MCP** | `https://anhtuananh--ai-search-geo-citation-auditor-mcp.apify.actor/mcp` | Apify Standby MCP (`Actor.charge()`) |
 | **Cloudflare x402 Gateway** | `https://ataflow-x402.pages.dev/v1/ai-search-geo-audit` | `$0.02` USDC on Base (`eip155:8453`) |
 | **RapidAPI Hub** | https://rapidapi.com/Tu%E1%BA%A5n%C4%90%E1%BB%97Anh/api/ai-search-and-geo-citation-readiness-auditor | Free (`20/mo`), Pro (`$19/mo`), Ultra (`$49/mo`) |
-| **ATA Flow Studio Hub** | https://ataflow-studio.pages.dev/links | Directory & links hub |
+| **ATA Flow Studio Hub** | https://ataflow-studio.pages.dev/en/ | Official ATA Flow Studio platform |
 
 ---
 
