@@ -12,7 +12,7 @@
 ![6-Second Motion Preview](https://raw.githubusercontent.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/main/assets/demo_preview_6s.gif)
 <!-- MEDIA_KIT_HERO_END -->
 
-[![Glama MCP Connector Status](https://glama.ai/mcp/connectors/io.github.battuanvip-cmd/ai-search-geo-citation-auditor/badge.svg)](https://glama.ai/mcp/connectors/io.github.battuanvip-cmd/ai-search-geo-citation-auditor)
+[![Glama MCP Server Score](https://glama.ai/mcp/servers/@battuanvip-cmd/ai-search-geo-citation-auditor-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@battuanvip-cmd/ai-search-geo-citation-auditor-mcp)
 
 Audit any public URL for **AI Search & Generative Engine Optimization (GEO)** citation readiness across **ChatGPT, Claude, Perplexity, and Google AI Overviews**.
 
