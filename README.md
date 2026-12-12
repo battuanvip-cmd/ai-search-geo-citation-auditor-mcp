@@ -3,7 +3,7 @@
 <!-- MEDIA_KIT_HERO_START -->
 ![AI Search & GEO Citation Auditor — 1600x1200 Banner](https://raw.githubusercontent.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/main/assets/banner_a_1600x1200.webp)
 
-**Official Platform:** [https://ataflow-studio.pages.dev/en/](https://ataflow-studio.pages.dev/en/) | **60s Full HD Demo Video:** [Watch / Download MP4 (1080p)](https://github.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/releases/download/v1.0.0-media/ai-search-geo-citation-auditor_demo_60s.mp4)
+**Official Platform:** [https://ataflow-studio.pages.dev/en/](https://ataflow-studio.pages.dev/en/) | **Full Engineering Docs:** [https://ataflow-studio.pages.dev/docs/ai-search-geo-citation-auditor/](https://ataflow-studio.pages.dev/docs/ai-search-geo-citation-auditor/) | **60s Full HD Demo Video:** [Watch / Download MP4 (1080p)](https://github.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/releases/download/v1.0.0-media/ai-search-geo-citation-auditor_demo_60s.mp4)
 
 ### 60-Second Live Proof Demo (`JSON <50ms` · `MCP /mcp` · `x402 402->200` · `n8n`)
 
@@ -12,10 +12,21 @@
 ![6-Second Motion Preview](https://raw.githubusercontent.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/main/assets/demo_preview_6s.gif)
 <!-- MEDIA_KIT_HERO_END -->
 
+[![Glama MCP Connector Status](https://glama.ai/mcp/connectors/io.github.battuanvip-cmd/ai-search-geo-citation-auditor/badge.svg)](https://glama.ai/mcp/connectors/io.github.battuanvip-cmd/ai-search-geo-citation-auditor)
 
 Audit any public URL for **AI Search & Generative Engine Optimization (GEO)** citation readiness across **ChatGPT, Claude, Perplexity, and Google AI Overviews**.
 
 > **Note:** This repository contains public documentation, OpenAPI 3.1 specifications, MCP Registry manifests, and a secret-free n8n workflow template pointing to hosted endpoints.
+
+---
+
+## Documentation & Live Directories
+
+- **Full Product Docs & OpenAPI Guide:** https://ataflow-studio.pages.dev/docs/ai-search-geo-citation-auditor/
+- **Remote MCP Setup Guide:** https://ataflow-studio.pages.dev/docs/ai-search-geo-citation-auditor/mcp/
+- **Glama MCP Connector:** https://glama.ai/mcp/connectors/io.github.battuanvip-cmd/ai-search-geo-citation-auditor
+- **Glama Server Listing:** https://glama.ai/mcp/servers/battuanvip-cmd/ai-search-geo-citation-auditor-mcp
+- **Official MCP Registry ID:** `io.github.battuanvip-cmd/ai-search-geo-citation-auditor` (`v1.0.0`)
 
 ---
 
@@ -25,9 +36,9 @@ Audit any public URL for **AI Search & Generative Engine Optimization (GEO)** ci
 | :--- | :--- | :--- |
 | **Apify Store (PPE)** | https://apify.com/AnhTuanAnh/ai-search-geo-citation-auditor-mcp | Pay-Per-Event (`geo-audit-completed`) |
 | **Remote Streamable HTTP MCP** | `https://anhtuananh--ai-search-geo-citation-auditor-mcp.apify.actor/mcp` | Apify Standby MCP (`Actor.charge()`) |
+| **RapidAPI Hub Gateway** | `https://ai-search-and-geo-citation-readiness-auditor.p.rapidapi.com/v1/ai-search-geo-audit` | Free (`20/mo`), Pro (`$19/mo`), Ultra (`$49/mo`) |
 | **Cloudflare x402 Gateway** | `https://ataflow-x402.pages.dev/v1/ai-search-geo-audit` | `$0.02` USDC on Base (`eip155:8453`) |
-| **RapidAPI Hub** | https://rapidapi.com/Tu%E1%BA%A5n%C4%90%E1%BB%97Anh/api/ai-search-and-geo-citation-readiness-auditor | Free (`20/mo`), Pro (`$19/mo`), Ultra (`$49/mo`) |
-| **ATA Flow Studio Hub** | https://ataflow-studio.pages.dev/en/ | Official ATA Flow Studio platform |
+| **ATA Flow Studio Platform** | https://ataflow-studio.pages.dev/en/ | Official ATA Flow Studio platform |
 
 ---
 
@@ -47,7 +58,7 @@ Returns a compact `< 8 KB` JSON payload containing `geoScore` (`0–100`), `grad
 
 ### 1. Remote MCP Client (`streamable-http`)
 
-Configure your MCP client with:
+Configure your MCP client with your Apify API Token (see [Remote MCP Setup Docs](https://ataflow-studio.pages.dev/docs/ai-search-geo-citation-auditor/mcp/)):
 
 ```json
 {
@@ -62,19 +73,31 @@ Configure your MCP client with:
 }
 ```
 
-### 2. HTTP / x402 Base USDC (`POST /v1/ai-search-geo-audit`)
+### 2. RapidAPI Hub (`X-RapidAPI-Key` + `X-RapidAPI-Host`)
+
+Subscribe via [RapidAPI Hub](https://rapidapi.com/Tu%E1%BA%A5n%C4%90%E1%BB%97Anh/api/ai-search-and-geo-citation-readiness-auditor) (Free 20/mo tier available) and send requests to the RapidAPI proxy host:
 
 ```bash
-curl -X POST https://ataflow-x402.pages.dev/v1/ai-search-geo-audit \
+curl -X POST https://ai-search-and-geo-citation-readiness-auditor.p.rapidapi.com/v1/ai-search-geo-audit \
   -H "Content-Type: application/json" \
-  -d '{"url":"https://ataflow-studio.pages.dev","deep":true}'
+  -H "X-RapidAPI-Key: <YOUR_RAPIDAPI_KEY>" \
+  -H "X-RapidAPI-Host: ai-search-and-geo-citation-readiness-auditor.p.rapidapi.com" \
+  -d '{"url":"https://ataflow-studio.pages.dev/en/","deep":true}'
 ```
 
-Unauthenticated requests respond with `HTTP 402` and a `PAYMENT-REQUIRED` header for Base EVM USDC (`eip155:8453`).
+### 3. Cloudflare x402 Base USDC (`PAYMENT-SIGNATURE`)
 
-### 3. n8n Free Workflow Template
+For autonomous AI agents without API keys, send an unauthenticated `POST` request to `https://ataflow-x402.pages.dev/v1/ai-search-geo-audit`. The edge gateway returns `HTTP 402` with a `PAYMENT-REQUIRED` challenge for `$0.02` USDC on Base (`eip155:8453`, `amount: "20000"`); retry with `PAYMENT-SIGNATURE`:
 
-Import [`n8n_wo03_geo_audit_template.json`](./n8n_wo03_geo_audit_template.json) into n8n and bind your own RapidAPI Key or x402 header credential. No credentials are included in the template.
+```bash
+curl -i -X POST https://ataflow-x402.pages.dev/v1/ai-search-geo-audit \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://ataflow-studio.pages.dev/en/","deep":true}'
+```
+
+### 4. n8n Free Workflow Template
+
+Import [`n8n_wo03_geo_audit_template.json`](./n8n_wo03_geo_audit_template.json) into n8n (`n8n Form Trigger` → public URL guard → `httpBearerAuth` Apify Sync Run with retries & `continueErrorOutput` → score threshold `If` → `Form Completion` report). No credentials or secrets are embedded in the file. See full [n8n Docs](https://ataflow-studio.pages.dev/docs/ai-search-geo-citation-auditor/n8n/).
 
 ---
 
@@ -84,7 +107,7 @@ Import [`n8n_wo03_geo_audit_template.json`](./n8n_wo03_geo_audit_template.json) 
 - `server.json` — Official MCP Registry manifest (`2025-12-11`)
 - `smithery.yaml` — Smithery MCP manifest
 - `glama.json` — Glama MCP server manifest
-- `n8n_wo03_geo_audit_template.json` — Secret-free n8n workflow template
+- `n8n_wo03_geo_audit_template.json` — Secret-free n8n Form Trigger + Form Completion workflow template
 
 ## License
 

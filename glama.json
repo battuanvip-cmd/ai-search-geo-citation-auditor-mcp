@@ -1,10 +1,13 @@
 {
   "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "battuanvip-cmd"
+  ],
   "name": "AI Search & GEO Citation Readiness Auditor",
   "slug": "ai-search-geo-citation-auditor",
   "description": "Audit public URLs for AI Search & Generative Engine Optimization (GEO) citation readiness across GPTBot, ClaudeBot, PerplexityBot, Google-Extended, llms.txt, and JSON-LD.",
   "license": "MIT",
-  "homepage": "https://ataflow-studio.pages.dev/links",
+  "homepage": "https://ataflow-studio.pages.dev/docs/ai-search-geo-citation-auditor/mcp/",
   "repository": "https://github.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp",
   "rapidApiUrl": "https://rapidapi.com/Tu%E1%BA%A5n%C4%90%E1%BB%97Anh/api/ai-search-and-geo-citation-readiness-auditor",
   "mcpEndpoint": "https://anhtuananh--ai-search-geo-citation-auditor-mcp.apify.actor/mcp",
