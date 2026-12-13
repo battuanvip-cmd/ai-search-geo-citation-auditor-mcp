@@ -3,9 +3,9 @@
 <!-- MEDIA_KIT_HERO_START -->
 ![AI Search & GEO Citation Auditor — 1600x1200 Banner](https://raw.githubusercontent.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/main/assets/banner_a_1600x1200.webp)
 
-**Official Platform:** [https://ataflow-studio.pages.dev/en/](https://ataflow-studio.pages.dev/en/) | **Full Engineering Docs:** [https://ataflow-studio.pages.dev/docs/ai-search-geo-citation-auditor/](https://ataflow-studio.pages.dev/docs/ai-search-geo-citation-auditor/) | **60s Full HD Demo Video:** [Watch / Download MP4 (1080p)](https://github.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/releases/download/v1.0.0-media/ai-search-geo-citation-auditor_demo_60s.mp4)
+**Official Platform:** [https://ataflow-studio.pages.dev/en/](https://ataflow-studio.pages.dev/en/) | **Full Engineering Docs:** [https://ataflow-studio.pages.dev/docs/ai-search-geo-citation-auditor/](https://ataflow-studio.pages.dev/docs/ai-search-geo-citation-auditor/) | **60s Full HD Demo Video:** [Watch / Download MP4 (1080p @ 60fps)](https://github.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/releases/download/v1.0.0-media/ai-search-geo-citation-auditor_demo_60s.mp4)
 
-### 60-Second Live Proof Demo (`JSON <50ms` · `MCP /mcp` · `x402 402->200` · `n8n`)
+### 60-Second Live Proof Demo (`Sub-Second Edge Audit` · `842 B JSON` · `MCP /mcp` · `x402 $0.02` · `n8n`)
 
 [![Watch 60s Full HD Product Demo](https://raw.githubusercontent.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/main/assets/demo_60s_poster.webp)](https://github.com/battuanvip-cmd/ai-search-geo-citation-auditor-mcp/releases/download/v1.0.0-media/ai-search-geo-citation-auditor_demo_60s.mp4)
 
